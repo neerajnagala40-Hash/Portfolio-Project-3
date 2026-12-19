@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Why: Firebase config lives here; never committed (see .env.example)
+.env.local
+.env.*.local
+.DS_Store
+# Test screenshots stay out of the repo (lesson from Project 2)
+screenshots/
+*.log
