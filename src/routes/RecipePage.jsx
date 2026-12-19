@@ -13,6 +13,7 @@ import { selectSync } from '../features/sync/syncSlice.js';
 import { FavouriteButton } from '../features/favourites/FavouriteButton.jsx';
 import { useFavourites } from '../features/favourites/useFavourites.js';
 import { AddToPlan } from '../features/planner/AddToPlan.jsx';
+import { DeleteCustomRecipe } from '../features/custom/DeleteCustomRecipe.jsx';
 import { isCustomId } from '../lib/recipeShape.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
@@ -86,6 +87,7 @@ function RecipeBody({ recipe }) {
                 Original recipe<span className="visually-hidden"> (opens in a new tab)</span> ↗
               </a>
             ) : null}
+            {recipe.custom ? <DeleteCustomRecipe recipe={recipe} /> : null}
           </Actions>
           <AddToPlan recipe={recipe} />
         </div>

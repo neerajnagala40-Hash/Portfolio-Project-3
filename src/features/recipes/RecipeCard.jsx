@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { Card } from '../../components/ui.js';
 import { FavouriteButton } from '../favourites/FavouriteButton.jsx';
+import { sizedThumb } from '../../lib/images.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
 
@@ -42,10 +43,6 @@ const FavSlot = styled.div`
   z-index: 1; /* above the stretched link */
 `;
 
-function thumbUrl(thumb) {
-  // TheMealDB serves smaller copies at /medium (about 350px), enough for a card.
-  return thumb ? `${thumb}/medium` : '';
-}
 
 // React.memo: a card re-renders only when its own props change. With "Show 12 more",
 // the first 12 cards are untouched. Needs stable props: the parent passes
@@ -55,7 +52,7 @@ function RecipeCardComponent({ recipe, isFavourite, onToggleFavourite }) {
   return (
     <Article>
       {recipe.thumb ? (
-        <Thumb src={thumbUrl(recipe.thumb)} alt="" width="350" height="350" loading="lazy" decoding="async" />
+        <Thumb src={sizedThumb(recipe, 'medium')} alt="" width="350" height="350" loading="lazy" decoding="async" />
       ) : (
         <Thumb as="div" aria-hidden="true" />
       )}
