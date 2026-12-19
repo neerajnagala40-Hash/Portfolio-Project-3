@@ -9,14 +9,14 @@
 | Phase | What | Status | Date |
 |---|---|---|---|
 | 0 | Planning: course check, decisions, spec, CLAUDE, PROGRESS, guide skeleton | ✅ Done | 2026-12-19 |
-| 1 | Vite + React 19 setup, git, router (nested routes, lazy pages, Not found), layout, ThemeContext + styled-components theme, `node:test` | ⬜ Next | |
-| 2 | Redux store + logger middleware, recipes slice (createAsyncThunk + Axios + TheMealDB), filter combining + paging logic, tests | ⬜ | |
-| 3 | Discover (debounced search, filters, paging, states) + recipe detail `/recipes/:id` | ⬜ | |
-| 4 | Firebase anonymous auth + Firestore favourites and planner (onSnapshot), security rules, two-tab sync. **Owner needed: create Firebase project** | ⬜ | |
-| 5 | Shopping list (Map merge) + useOptimistic planner + custom recipe form (useActionState + useFormStatus) | ⬜ | |
-| 6 | Performance pass (memo, useCallback, useMemo, lazy, Profiler, bundle size) | ⬜ | |
-| 7 | Quality pass + `TESTING.md` | ⬜ | |
-| 8 | README + `render.yaml` + guide finished + fresh clone → owner review → push → Render → `v1-live` | ⬜ | |
+| 1 | Vite + React 19 setup, git, router (nested routes, lazy pages, Not found), layout, ThemeContext + styled-components theme, `node:test` | ✅ Done | 2026-12-19 |
+| 2 | Redux store + logger middleware, recipes slice (createAsyncThunk + Axios + TheMealDB), filter combining + paging logic, tests | ✅ Done | 2026-12-19 |
+| 3 | Discover (debounced search, filters, paging, states) + recipe detail `/recipes/:id` | ✅ Done | 2026-12-19 |
+| 4 | Firebase anonymous auth + Firestore favourites and planner (onSnapshot), security rules, two-tab sync. Firebase project still to be created by the owner | ✅ Done | 2026-12-19 |
+| 5 | Shopping list (Map merge) + useOptimistic planner + custom recipe form (useActionState + useFormStatus) | ✅ Done | 2026-12-19 |
+| 6 | Performance pass (memo, useCallback, useMemo, lazy, Profiler, bundle size) | ✅ Done | 2026-12-19 |
+| 7 | Quality pass + `TESTING.md` | ✅ Done | 2026-12-19 |
+| 8 | README + `render.yaml` + guide finished + fresh clone → owner review → push → Render → `v1-live` | 🟡 Built and rehearsed; owner review, push and deploy pending | 2026-12-19 |
 
 ---
 
