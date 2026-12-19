@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { Card } from '../../components/ui.js';
 import { FavouriteButton } from '../favourites/FavouriteButton.jsx';
 import { sizedThumb } from '../../lib/images.js';
+import { countRender } from '../../lib/renderCounter.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
 
@@ -48,6 +49,8 @@ const FavSlot = styled.div`
 // the first 12 cards are untouched. Needs stable props: the parent passes
 // `onToggleFavourite` from useCallback and `isFavourite` as a boolean.
 function RecipeCardComponent({ recipe, isFavourite, onToggleFavourite }) {
+  // Vite removes this whole branch from production builds (import.meta.env.DEV is false).
+  if (import.meta.env.DEV) countRender(`card:${recipe.id}`);
   const meta = [recipe.category, recipe.area].filter(Boolean).join(' · ');
   return (
     <Article>

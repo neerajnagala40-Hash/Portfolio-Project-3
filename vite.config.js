@@ -7,6 +7,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   build: {
+    // Why raise the warning limit: the only chunk over 500 kB is the Firebase SDK
+    // (~650 kB, ~190 kB gzipped), which is loaded on demand, never on first paint.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks: function chooseChunk(id) {

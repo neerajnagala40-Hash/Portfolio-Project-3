@@ -14,6 +14,7 @@ import {
 import { useFavourites } from '../features/favourites/useFavourites.js';
 import { hasMore, remaining, PAGE_SIZE } from '../lib/paging.js';
 import { hasActiveQuery } from '../lib/filters.js';
+import { DevProfiler } from '../components/DevProfiler.jsx';
 
 const DEBOUNCE_MS = 400;
 
@@ -106,6 +107,7 @@ export function DiscoverPage() {
   } else {
     content = (
       <>
+        <DevProfiler id="RecipeGrid">
         <Grid>
           {visible.map(function renderCard(recipe) {
             return (
@@ -115,6 +117,7 @@ export function DiscoverPage() {
             );
           })}
         </Grid>
+        </DevProfiler>
         {hasMore(visibleCount, results.length) ? (
           <More>
             <Button type="button" onClick={function more() { dispatch(showMore()); }}>
