@@ -120,6 +120,8 @@ Planned (Phase 4):
 
 | # | Challenge | Cause | Fix |
 |---|---|---|---|
+| 1 | `npm test` with `node --test tests/` failed with a single "test failed" and no detail | Node's test runner treats positional arguments as files or glob patterns, not folders | Changed the script to the glob `node --test "tests/**/*.test.js"`, which Node 22+ expands itself (works the same on macOS, Linux and Render) |
+| 2 | Filtering by cuisine "Indian" returned **zero** recipes, though the cuisine list offered it | Found with a live check through the real store: TheMealDB's `list.php?a=list` returns `{ strArea: "Indian", strCountry: "India" }`, but `filter.php?a=` now only matches the **country** ("India"). Newer records also have only `strCountry` | Options became `{ label, value }`: the label ("Indian") is shown, the value ("India") is sent. `toSummary` falls back to `strCountry`. A test pins the mapping (`tests/options.test.js`). Lesson: test against the live API, not only fakes |
 
 ---
 
