@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code, phase by phase.
 
-**Progress:** Phases 0–8 ✅ (built and tested locally; Firebase connection and deployment pending the owner's review)
+**Progress:** Phases 0–8 ✅ · live at https://mealmap-m9pk.onrender.com (2026-12-19)
 
 > **Adapted for a front-end app with a backend-as-a-service.** MealMap has no server of its own. §3 covers the **Firestore data design** (collections, document shapes, security rules); §4 covers the **external APIs** (TheMealDB, Firebase Auth/Firestore) and the app's own Redux API (slices, thunks, selectors).
 
@@ -22,7 +22,7 @@
 4. **Create:** the custom recipe form validates, saves to Firestore and opens the new recipe.
 5. **Favourites:** heart any card; the Favourites page updates live.
 
-**Numbers:** 7 routes, 5 Redux slices, 129 automated tests, Lighthouse 97/100/100/100 (recipe page 88 for performance), CLS 0.
+**Numbers:** 7 routes, 5 Redux slices, 131 automated tests. Live Lighthouse (mobile): Accessibility / Best practices / SEO 100 on every page, Performance 83–97, CLS 0.
 
 ---
 
@@ -218,7 +218,7 @@ Axios instance: one base URL, **10 s timeout**, `AbortController` signals from t
 - `.env.local` is git-ignored; `.env.example` documents the variables.
 
 **Testing:**
-- `npm test`: 129 tests with `node:test` + `node:assert`: suites (`describe`), lifecycle hooks (`beforeEach` gives each test a fresh store and fake API), async tests (thunks), negative tests (timeouts, server errors, corrupted storage, full storage, invalid input, unknown reducer actions), a race-condition test, and a contrast test over every colour pair in both themes.
+- `npm test`: 131 tests with `node:test` + `node:assert`: suites (`describe`), lifecycle hooks (`beforeEach` gives each test a fresh store and fake API), async tests (thunks), negative tests (timeouts, server errors, corrupted storage, full storage, invalid input, unknown reducer actions), a race-condition test, and a contrast test over every colour pair in both themes.
 - Thunks run against **fake services** through `extra`; no network in tests.
 - Browser: scripted headless Chrome (DevTools Protocol, outside the repo) for every flow, 4 widths × 7 routes × 2 themes, keyboard walk, CSP violation listener; Lighthouse on the production build. Manual checklist: `TESTING.md`.
 
@@ -228,7 +228,7 @@ Axios instance: one base URL, **10 s timeout**, `AbortController` signals from t
 
 ## 9. Known limitations and scaling
 
-- **Recipe page LCP (3.7 s on simulated mobile):** the photo's address is only known after the lookup request, a waterfall that a client-rendered SPA can't avoid without server rendering or a prefetch. Possible improvement: show the card's summary (name, photo) at once when coming from Discover, or prefetch the lookup on hover.
+- **LCP 4.3–4.6 s on Discover, the recipe page and Favourites (Lighthouse's simulated slow 4G phone; Performance 83–85 there, 95–97 elsewhere):** the largest element waits on a chain a client-rendered SPA can't skip: HTML → JS → recipe API → photo, and on Favourites the Firebase SDK + sign-in + first snapshot. Already done: eager, high-priority first photos capped at 350px, Firebase started after first paint, preconnects. Next steps: show the card's summary at once when coming from Discover, prefetch the lookup on hover, or server rendering (outside the course).
 - **Unit merging is honest, not clever:** "1 cup" and "200 g" stay side by side; "Chicken" and "Chicken breasts" are different names. A unit-conversion table per ingredient would be needed.
 - **Anonymous accounts are per browser:** clearing site data or switching browsers starts a new, empty account. Linking to email/Google sign-in (`linkWithCredential`) would keep the data, but that's outside the course.
 - **Custom recipe saves wait for the server:** offline, Firestore queues the write, but the form keeps saying "Saving…" until the connection returns.
@@ -248,6 +248,8 @@ Axios instance: one base URL, **10 s timeout**, `AbortController` signals from t
 | 4 | The planner's recipe picker never appeared when "+ Add" was clicked | The `<dialog>` effect called `showModal()` and its cleanup called `close()`. StrictMode's extra cleanup closed the dialog, the native `close` event ran `onClose`, and the parent set `picker` to `null`, so the picker unmounted at once | Removed the cleanup: unmounting removes the element, which closes it anyway. Lesson: a cleanup that fires DOM events can call back into React state; StrictMode exposes this in development, before users meet it |
 | 5 | Recipe photos looked stretched tall in cards (266 × 350 px) and on the detail page | `<img width="350" height="350">` reserves space (good for CLS), but with CSS `width: 100%` and no CSS height, the HTML `height` attribute still fixed the height, overriding `aspect-ratio` | Added `height: auto`: the attributes give the browser the ratio before the image loads, `aspect-ratio` keeps the square. Found in the 4-width screenshot sweep, not in tests |
 | 6 | The fresh-clone rehearsal showed the README's six screenshots were **not in the repo** | `.gitignore` had `screenshots/` (meant for test screenshots), which matches a folder of that name **anywhere**, including `docs/screenshots/` | Anchored it to the project root (`/screenshots/`). Lesson from Project 2 confirmed: rehearse from a fresh clone, because the local folder hides what Git leaves out |
+| 7 | Live site only: Best practices 93 with a console error, "Loading the script `apis.google.com/js/api.js` violates the Content Security Policy" | `getAuth()` also sets up Google/popup sign-in, which loads a Google script into the page. MealMap only signs in anonymously, and `script-src 'self'` (correctly) blocked it. Locally the error didn't show up because the earlier checks ran without Firebase | `initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })`: same saved session, no popup helper, no script, a slightly smaller chunk. Dropped the now-unused `frame-src`. Best practices 100. Lesson: test the deployed configuration (with real env variables), not only the local one |
+| 8 | Every new visitor created **two** anonymous Firebase accounts | Found while reading Lighthouse's request list: `accounts:signUp` was called twice. `onAuthStateChanged` reported "no user" more than once while Firebase restored its saved session, and each report started `signInAnonymously` | `start()` now waits for `auth.authStateReady()`, uses `currentUser` if there is one, otherwise signs in **once**, and keeps a single shared promise. Checked live: a new visitor makes one signUp, a returning visitor none. Lesson: event callbacks can fire more often than you expect; make side effects idempotent |
 ---
 
 ## 11. Likely interview questions
@@ -384,7 +386,7 @@ I keep logic out of components: slices, selectors, thunks, merging, parsing, val
 The colour tokens are plain JS, and a test computes the WCAG contrast of every text colour against every background it sits on, in both themes (4.5:1), plus borders and the focus ring (3:1). A colour change that breaks AA fails `npm test`.
 
 **Q40. What did Lighthouse find, and how did you fix it?** · *Complexity: 4/5*
-CLS 0.19: the footer jumped while lazy pages and data loaded, and the "local mode" banner appeared after start-up and pushed the page down. Fixes: a content area with `min-height: 100vh`, and showing the banner from the first render when Firebase isn't configured. It also flagged an `aria-label` on a plain `div` (made it a `role="group"`), a skipped heading level (added a hidden "Results" `h2`), and a missing `robots.txt`. Images got `srcset`, and the detail photo `fetchpriority="high"`. Result: CLS 0, and 97/100/100/100 on most pages.
+CLS 0.19: the footer jumped while lazy pages and data loaded, and the "local mode" banner appeared after start-up and pushed the page down. Fixes: a content area with `min-height: 100vh`, and showing the banner from the first render when Firebase isn't configured. It also flagged an `aria-label` on a plain `div` (made it a `role="group"`), a skipped heading level (added a hidden "Results" `h2`), and a missing `robots.txt`. Images got `srcset`, and the detail photo `fetchpriority="high"`. Result: CLS 0. On the live site it then found two more problems (§10 #7, #8): a console error from Firebase's Google sign-in helper blocked by the CSP (Best practices 93 → 100), and phones downloading 700px photos for 380px cards. Live result: Accessibility / Best practices / SEO 100 everywhere, Performance 83–97.
 
 **Q41. What is your Content Security Policy, and why `'unsafe-inline'` for styles?** · *Complexity: 4/5*
 Scripts only from the site, no eval, no framing; connections only to TheMealDB and `*.googleapis.com`. styled-components injects `<style>` tags at runtime, and a static host can't add per-request nonces, so `style-src` allows inline styles. Script injection is the real XSS danger, and `script-src 'self'` stays strict. The same headers are served by `vite preview` and Render (from one file, kept equal by a test), and I ran every flow under it with a violation listener: none.
@@ -408,6 +410,9 @@ It's public, already served by an API, and changes rarely. Copying it would cost
 
 **Q47. What would you do differently with no course restrictions?** · *Complexity: 3/5*
 RTK Query for API caching (instead of hand-written `condition` caching), Vitest + Testing Library for component tests, the Firebase Emulator in CI for rule tests, and TypeScript for the recipe shapes. The structure would stay the same, because the boundaries (pure logic, services, slices) are what make those swaps easy.
+
+**Q49. What did you find only after deploying, and why didn't local testing catch it?** · *Complexity: 4/5*
+Two things, both about Firebase (§10 #7, #8). The Google sign-in helper script was blocked by the CSP, and new visitors were signed up twice. Local checks had run mostly without Firebase configured, so neither path ran. I fixed both by initialising Auth with only what anonymous sign-in needs and by making sign-in idempotent (`authStateReady()` + one promise), then re-checked the live site's requests. Now the local preview is tested with the real env variables too.
 
 **Q48. What was the hardest bug?** · *Complexity: 4/5*
 The recipe page that stayed on "Loading…" only in development (§10 #3). The effect dispatched a lookup and aborted it in its cleanup; StrictMode's second mount dispatched again while the first was still "loading", so the thunk's `condition` skipped it; then the abort reset the status to idle and nothing was fetching. I found it with a scripted headless-browser check. The fix was not to abort lookups (they're cached anyway), and the lesson was that `condition` and abort-on-cleanup don't mix.

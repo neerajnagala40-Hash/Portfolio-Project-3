@@ -4,7 +4,7 @@
 
 Find recipes by name, category, cuisine or main ingredient, plan a week of breakfasts, lunches and dinners, and get a shopping list that merges duplicate ingredients automatically. Favourites, plans and ticked items sync live across every open tab.
 
-**Live demo:** *(link added after deployment)*
+**Live demo:** [mealmap-m9pk.onrender.com](https://mealmap-m9pk.onrender.com) · Nothing to sign up for: your browser gets its own private space automatically. (Free hosting may take ~30 seconds to wake up on the first visit.)
 
 ![MealMap Discover page with search, category, cuisine and ingredient filters and a grid of recipe cards](docs/screenshots/discover.png)
 
@@ -38,12 +38,12 @@ Find recipes by name, category, cuisine or main ingredient, plan a week of break
 | **React 19** | `useActionState`, `useFormStatus`, `useOptimistic`, plus `useReducer`, `useMemo`, `useCallback`, `React.memo`, `lazy` |
 | **Data** | [TheMealDB](https://www.themealdb.com/api.php) via Axios (timeouts, cancellation); Firebase **Firestore** with `onSnapshot` live listeners and an offline cache; Firebase **Anonymous Auth** + security rules |
 | **Build** | Vite: route-level code splitting, Firebase loaded on demand |
-| **Tests** | Node's built-in test runner (`node:test`, `node:assert`): **129 tests**, no test library |
+| **Tests** | Node's built-in test runner (`node:test`, `node:assert`): **131 tests**, no test library |
 | **Hosting** | Render static site with a Content Security Policy and security headers |
 
 ## Engineering highlights
 
-- **Measured performance:** "Show 12 more" re-renders only the 12 new cards, a favourite toggle re-renders one card, and a theme switch re-renders none (React Profiler plus a dev-only render counter). Lighthouse on mobile: **97 / 100 / 100 / 100**, **CLS 0** on every page.
+- **Measured performance:** "Show 12 more" re-renders only the 12 new cards, a favourite toggle re-renders one card, and a theme switch re-renders none (React Profiler plus a dev-only render counter). Lighthouse on the live site (mobile): Accessibility, Best practices and SEO **100** on every page, Performance **83–97**, **CLS 0**.
 - **Testable Redux:** thunks get their services (API, cloud) through the thunk's `extra` argument, so tests run them against fakes that succeed, fail, time out or answer out of order.
 - **Race-free search:** debounced input, aborted stale requests, and a request-id check, so an older response can never overwrite a newer one.
 - **DSA where it matters:** hash map merge of the shopping list (O(n)), Set intersection to combine one-value-per-request API filters (O(n + m)), O(1) favourite lookups, and regex parsing of free-text measures ("1 1/2 cups", "½ tsp", "200g").
@@ -61,7 +61,7 @@ git clone https://github.com/neerajnagala40-Hash/Portfolio-Project-3.git
 cd Portfolio-Project-3
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 129 tests
+npm test           # 131 tests
 npm run build && npm run preview   # production build with the live security headers
 ```
 

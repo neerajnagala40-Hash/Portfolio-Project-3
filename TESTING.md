@@ -9,7 +9,7 @@ How to check MealMap by hand in the browser before it is pushed and deployed. Ea
 ---
 
 ## 1. Automated tests
-- [ ] **1.1** `npm test` → all tests pass (129 at the time of writing): logic, slices and thunks against fake services, validation, dates, shopping merge, contrast of every colour pair, security headers.
+- [ ] **1.1** `npm test` → all tests pass (131 at the time of writing): logic, slices and thunks against fake services, validation, dates, shopping merge, contrast of every colour pair, security headers.
 
 ## 2. Discover
 - [ ] **2.1** The page opens with 12 recipe cards and "Showing 12 of 25 recipes". Grey placeholders appear first; the page doesn't jump when the photos arrive.
@@ -70,7 +70,7 @@ How to check MealMap by hand in the browser before it is pushed and deployed. Ea
 ## 11. Production build and security
 - [ ] **11.1** `npm run build && npm run preview`, open http://localhost:4173: everything above works.
 - [ ] **11.2** DevTools → Console: no red errors and no "Content Security Policy" messages while using every page, saving a custom recipe and planning a meal.
-- [ ] **11.3** DevTools → Lighthouse → Mobile → Analyze (on the preview, not `npm run dev`): Accessibility, Best practices and SEO **100**; Performance **88–97**; CLS **0**.
+- [ ] **11.3** DevTools → Lighthouse → Mobile → Analyze (on the preview or the live site, not `npm run dev`): Accessibility, Best practices and SEO **100**; Performance **83–97**; CLS **0**.
 - [ ] **11.4** Optional: macOS Reduce motion on: nothing animates.
 
 ## 12. Firebase (after `.env.local` is set up)
@@ -84,3 +84,5 @@ How to check MealMap by hand in the browser before it is pushed and deployed. Ea
 **Results recorded during development (2026-12-19), on the production build under the CSP, without Firebase (localStorage mode):** 129 automated tests pass. Scripted headless-Chrome checks covered sections 2–10: search, filters, paging, detail, favourites in two tabs, planner with the optimistic "Saving…" state, the dialog's keyboard behaviour, shopping merge and ticks, the form's errors, refill and save, delete. No horizontal overflow, exactly one `h1`, no unnamed controls, no duplicate ids, no targets under 24px at 360/768/1024/1440 × 7 routes × both themes. Every Tab stop shows a 3px outline. No CSP violations. Lighthouse (mobile, simulated throttling, no gzip in `vite preview`): Discover, Favourites, Planner, Shopping, New recipe **97 / 100 / 100 / 100**; recipe detail **88 / 100 / 100 / 100** (LCP 3.7s: the photo's address is known only after the recipe request; see INTERVIEW_GUIDE §9). CLS **0** on every page. Measured re-renders (development Profiler): "Show 12 more" renders only the 12 new cards; a favourite toggle renders one card; a theme switch renders none.
 
 **Firebase results (2026-12-19, owner's project, production build under the CSP):** no banner; anonymous sign-in works; a favourite saved in tab 1 appeared in tab 2; planner showed "Saving…" then saved; a tick made in tab 2 showed in tab 1; a custom recipe saved and was deleted. A second browser got a different uid and empty data. Security rules checked over the Firestore REST API with real tokens: own data 200; another user's data 403 (read and write); no sign-in 403; extra field 403; mismatched id 403; invalid week id 403; unknown collection 403. No CSP violations, no console errors. **12.4 (offline) still to be tried by hand.**
+
+**Live site (https://mealmap-m9pk.onrender.com, 2026-12-19):** every route and refreshes of deep links work; only `dist/` is served; CSP and security headers present; brotli; hashed assets cached for a year. Firebase flows and rules re-checked live (same results as above). First live run found a CSP console error from Firebase's Google sign-in helper and a double anonymous sign-up (fixed, INTERVIEW_GUIDE §10 #7–#8). After the fix: one signUp per new visitor, none for a returning one; no console errors; no overflow at 360px; Lighthouse (mobile) Discover 83, recipe 85, Planner 95, Shopping 95, New recipe 97, Favourites 83 for Performance, and **100 / 100 / 100** for Accessibility / Best practices / SEO on all six; CLS 0.

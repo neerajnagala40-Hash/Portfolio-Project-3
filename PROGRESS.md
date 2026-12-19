@@ -1,6 +1,6 @@
 # MealMap: Progress
 
-**Current status:** Phases 1–8 ✅ built, tested and committed locally (2026-12-19). **Firebase connected and tested ✅** (owner's project, 2026-12-19). **Pushed ✅** public repo https://github.com/neerajnagala40-Hash/Portfolio-Project-3 with `main` and `v1-live` (2026-12-19, owner's OK). **Next:** deploy on Render (owner logs in). Earlier steps: (2) review and test in the browser with `TESTING.md`, (3) OK to create the public repo, push, deploy on Render and create `v1-live`. Nothing is pushed yet.
+**Current status:** Phases 1–8 ✅ built, tested and committed locally (2026-12-19). **Firebase connected and tested ✅** (owner's project, 2026-12-19). **LIVE ✅** https://mealmap-m9pk.onrender.com · repo https://github.com/neerajnagala40-Hash/Portfolio-Project-3 (`main` + `v1-live`), 2026-12-19. Project 3 complete. Earlier steps: (2) review and test in the browser with `TESTING.md`, (3) OK to create the public repo, push, deploy on Render and create `v1-live`. Nothing is pushed yet.
 
 ---
 
@@ -16,7 +16,7 @@
 | 5 | Shopping list (Map merge) + useOptimistic planner + custom recipe form (useActionState + useFormStatus) | ✅ Done | 2026-12-19 |
 | 6 | Performance pass (memo, useCallback, useMemo, lazy, Profiler, bundle size) | ✅ Done | 2026-12-19 |
 | 7 | Quality pass + `TESTING.md` | ✅ Done | 2026-12-19 |
-| 8 | README + `render.yaml` + guide finished + fresh clone → owner review → push → Render → `v1-live` | 🟡 Built and rehearsed; owner review, push and deploy pending | 2026-12-19 |
+| 8 | README + `render.yaml` + guide finished + fresh clone → owner review → push → Render → `v1-live` | ✅ Done (live) | 2026-12-19 |
 
 ---
 
@@ -95,3 +95,4 @@
 - Owner created the Firebase project (Spark plan; anonymous auth, Firestore, rules published, web app registered) with step-by-step help; the console now groups products as Security / Databases & Storage instead of Build. `.env.local` was pasted in JavaScript form (quotes, commas, spaces) and cleaned to `NAME=value`.
 - Firebase checks passed (TESTING.md §12 results): live two-tab sync, optimistic planner, ticks, custom recipe save/delete, per-browser isolation, rules return 403 for every forbidden read/write.
 - Owner reviewed locally (`npm run dev` works) and approved publishing. Created the public repo `Portfolio-Project-3`, pushed `main`, created and pushed `v1-live` at the same commit. Checked on GitHub: public, default branch `main`, screenshots present, `.env.local` absent, no Firebase key anywhere in history.
+- Owner deployed on Render as a Blueprint (Firebase values added in Render): https://mealmap-m9pk.onrender.com. Live checks: routes, rewrite, headers, brotli, caching, Firebase sync and rules all fine. Found and fixed two live-only issues (CSP console error from Firebase's Google sign-in helper; double anonymous sign-up), plus card photos capped at 350px. Live Lighthouse: A11y / Best practices / SEO 100 everywhere, Performance 83–97, CLS 0. README got the live link; `v1-live` moved to the final commit. 131 tests.
