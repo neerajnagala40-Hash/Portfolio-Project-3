@@ -79,6 +79,12 @@ export const fetchFilterOptions = createAsyncThunk(
   }
 );
 
+// A stable string for a query, used to know whether results are already loaded.
+export function queryKey(query) {
+  const q = normaliseQuery(query || {});
+  return [q.text.toLowerCase(), q.category, q.area, q.ingredient.toLowerCase()].join('|');
+}
+
 export const EMPTY_QUERY = { text: '', category: '', area: '', ingredient: '' };
 
 function emptyOption() {
@@ -91,6 +97,7 @@ export const initialRecipesState = {
   status: 'idle', // idle | loading | succeeded | failed
   error: null,
   currentRequestId: null,
+  loadedKey: null, // the query the current results belong to (skip re-fetching on "Back")
   visibleCount: PAGE_SIZE,
   details: { byId: {}, status: {}, error: {} },
   options: { categories: emptyOption(), areas: emptyOption(), ingredients: emptyOption() }
@@ -125,6 +132,7 @@ const recipesSlice = createSlice({
         if (state.currentRequestId !== action.meta.requestId) return;
         state.status = 'succeeded';
         state.results = action.payload;
+        state.loadedKey = queryKey(action.meta.arg);
         state.visibleCount = PAGE_SIZE;
         state.currentRequestId = null;
       })
