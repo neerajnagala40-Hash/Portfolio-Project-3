@@ -1,5 +1,7 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, onAuthStateChanged, signInAnonymously } from 'firebase/auth';
+import {
+  initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, signInAnonymously
+} from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
   collection, doc, onSnapshot, setDoc, deleteDoc, deleteField, serverTimestamp, query, orderBy
@@ -21,7 +23,11 @@ function toMillis(value) {
 
 export function createFirestoreCloud(config) {
   const app = initializeApp(config);
-  const auth = getAuth(app);
+  // Why initializeAuth instead of getAuth(): getAuth() also sets up Google/popup
+  // sign-in, which loads a script from apis.google.com. MealMap only signs in
+  // anonymously, so that script is never needed, and our CSP (script-src 'self')
+  // blocked it with a console error on the live site (INTERVIEW_GUIDE §10 #7).
+  const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
   // Why a persistent cache: data shows instantly from IndexedDB on reload, writes made
   // offline are queued and sent later, and the tab manager lets several tabs share it.
   const db = initializeFirestore(app, {
@@ -34,20 +40,25 @@ export function createFirestoreCloud(config) {
     return ['users', uid];
   }
 
+  let startPromise = null;
+
   function start() {
-    return new Promise(function waitForUser(resolve, reject) {
-      // Anonymous auth: a returning browser keeps its uid (stored by Firebase), a new
-      // browser silently gets one. No login screen.
-      const stop = onAuthStateChanged(auth, function onUser(user) {
-        if (user) {
-          stop();
+    // Why authStateReady() and a single promise: onAuthStateChanged reports "no user"
+    // more than once while Firebase restores a saved session, and each report started
+    // a sign-in, so a new visitor got TWO anonymous accounts (INTERVIEW_GUIDE §10 #8).
+    // Now we wait until the saved session (if any) is loaded, then sign in at most once.
+    if (!startPromise) {
+      startPromise = auth.authStateReady()
+        .then(function ensureUser() {
+          return auth.currentUser ? auth.currentUser : signInAnonymously(auth).then(function pick(cred) { return cred.user; });
+        })
+        .then(function remember(user) {
           uid = user.uid;
-          resolve(uid);
-        } else {
-          signInAnonymously(auth).catch(function fail(error) { stop(); reject(error); });
-        }
-      }, function onError(error) { stop(); reject(error); });
-    });
+          return uid;
+        });
+      startPromise.catch(function allowRetry() { startPromise = null; });
+    }
+    return startPromise;
   }
 
   function watchCollection(name, timeField, onData, onError) {

@@ -5,14 +5,13 @@
 //  - style-src 'unsafe-inline': styled-components injects <style> tags at runtime.
 //  - img-src https:: TheMealDB photos, plus any https photo address in a custom recipe.
 //  - connect-src: TheMealDB API; Firebase Auth + Firestore live on *.googleapis.com.
-//  - frame-src *.firebaseapp.com: Firebase Auth's helper iframe (only if ever needed).
+//  - no frame-src: default-src 'self' applies; anonymous auth needs no iframe.
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "connect-src 'self' https://www.themealdb.com https://*.googleapis.com",
-  "frame-src https://*.firebaseapp.com",
   "font-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

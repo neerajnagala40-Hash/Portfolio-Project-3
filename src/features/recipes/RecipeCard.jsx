@@ -49,14 +49,26 @@ const FavSlot = styled.div`
 // React.memo: a card re-renders only when its own props change. With "Show 12 more",
 // the first 12 cards are untouched. Needs stable props: the parent passes
 // `onToggleFavourite` from useCallback and `isFavourite` as a boolean.
-function RecipeCardComponent({ recipe, isFavourite, onToggleFavourite }) {
+function RecipeCardComponent({ recipe, isFavourite, onToggleFavourite, priority }) {
   // Vite removes this whole branch from production builds (import.meta.env.DEV is false).
   if (import.meta.env.DEV) countRender(`card:${recipe.id}`);
   const meta = [recipe.category, recipe.area].filter(Boolean).join(' · ');
   return (
     <Article>
       {recipe.thumb ? (
-        <Thumb src={sizedThumb(recipe, 'medium')} srcSet={thumbSrcSet(recipe)} sizes="(min-width: 48rem) 18rem, 100vw" alt="" width="350" height="350" loading="lazy" decoding="async" />
+        <Thumb
+          src={sizedThumb(recipe, 'medium')}
+          srcSet={thumbSrcSet(recipe, 'medium')}
+          sizes="(min-width: 48rem) 18rem, 100vw"
+          alt=""
+          width="350"
+          height="350"
+          // The first cards are on screen at once (the largest image on a phone, LCP):
+          // load them immediately; the rest wait until scrolled near.
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+        />
       ) : (
         <Thumb as="div" aria-hidden="true" />
       )}

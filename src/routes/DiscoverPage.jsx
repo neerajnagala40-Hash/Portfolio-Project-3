@@ -109,10 +109,10 @@ export function DiscoverPage() {
       <>
         <DevProfiler id="RecipeGrid">
         <Grid>
-          {visible.map(function renderCard(recipe) {
+          {visible.map(function renderCard(recipe, index) {
             return (
               <li key={recipe.id}>
-                <RecipeCard recipe={recipe} isFavourite={idSet.has(recipe.id)} onToggleFavourite={toggleFavourite} />
+                <RecipeCard recipe={recipe} isFavourite={idSet.has(recipe.id)} onToggleFavourite={toggleFavourite} priority={index < 2} />
               </li>
             );
           })}

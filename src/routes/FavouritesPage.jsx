@@ -33,10 +33,10 @@ export function FavouritesPage() {
   } else {
     content = (
       <Grid>
-        {favourites.map(function renderCard(recipe) {
+        {favourites.map(function renderCard(recipe, index) {
           return (
             <li key={recipe.id}>
-              <RecipeCard recipe={recipe} isFavourite={idSet.has(recipe.id)} onToggleFavourite={toggleFavourite} />
+              <RecipeCard recipe={recipe} isFavourite={idSet.has(recipe.id)} onToggleFavourite={toggleFavourite} priority={index < 2} />
             </li>
           );
         })}
