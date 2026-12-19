@@ -62,7 +62,7 @@
 - **Phase 5:** quantity parser (regex), shopping merge (Map), planner with `useOptimistic` + `<dialog>` picker, shopping page, custom recipe form (`useActionState`, `useFormStatus`, `useReducer`), two-step delete. Challenge: dialog cleanup closed the picker at once.
 - **Phase 6:** Profiler + dev render counter: Show 12 more renders only 12 cards; one card per favourite toggle; none on theme switch. Firebase chunk on demand.
 - **Phase 7:** shared security headers (`security-headers.js` → `vite preview` + `render.yaml`, test keeps them equal); sweep at 4 widths × 7 routes × 2 themes (no issues), keyboard walk, CSP (no violations); Lighthouse fixes (CLS 0.19 → 0, a11y 95 → 100, SEO 92 → 100). Challenge: stretched photos (`height: auto`). `TESTING.md`.
-- **Phase 8:** README (6 screenshots), MIT LICENSE, `render.yaml`, guide complete (48 questions, 5 challenges), fresh-clone rehearsal.
+- **Phase 8:** README (6 screenshots), MIT LICENSE, `render.yaml`, guide complete (48 questions, 6 challenges), fresh-clone rehearsal.
 
 ## Owner steps still needed
 1. **Firebase (about 10 minutes):** console.firebase.google.com → Add project (Analytics not needed) → Build → **Authentication** → Get started → Sign-in method → **Anonymous** → Enable. Build → **Firestore Database** → Create database (production mode, a nearby region). **Rules** tab → paste `firestore.rules` → Publish. Project settings → Your apps → **Web** (`</>`) → register "MealMap" (no Hosting) → copy the six config values into `.env.local` (copy `.env.example`). Then Claude runs TESTING.md §12.

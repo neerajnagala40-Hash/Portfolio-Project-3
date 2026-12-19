@@ -5,5 +5,5 @@ dist/
 .env.*.local
 .DS_Store
 # Test screenshots stay out of the repo (lesson from Project 2)
-screenshots/
+/screenshots/
 *.log
