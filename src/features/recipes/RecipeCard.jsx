@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { Card } from '../../components/ui.js';
 import { FavouriteButton } from '../favourites/FavouriteButton.jsx';
-import { sizedThumb } from '../../lib/images.js';
+import { sizedThumb, thumbSrcSet } from '../../lib/images.js';
 import { countRender } from '../../lib/renderCounter.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
@@ -17,6 +17,7 @@ const Article = styled(Card).attrs({ as: 'article' })`
 
 const Thumb = styled.img`
   width: 100%;
+  height: auto; /* the height attribute is only a size hint; aspect-ratio sets the shape */
   aspect-ratio: 1 / 1; /* reserves the space before the image loads (no layout shift) */
   object-fit: cover;
   background: ${t('surfaceAlt')};
@@ -55,7 +56,7 @@ function RecipeCardComponent({ recipe, isFavourite, onToggleFavourite }) {
   return (
     <Article>
       {recipe.thumb ? (
-        <Thumb src={sizedThumb(recipe, 'medium')} alt="" width="350" height="350" loading="lazy" decoding="async" />
+        <Thumb src={sizedThumb(recipe, 'medium')} srcSet={thumbSrcSet(recipe)} sizes="(min-width: 48rem) 18rem, 100vw" alt="" width="350" height="350" loading="lazy" decoding="async" />
       ) : (
         <Thumb as="div" aria-hidden="true" />
       )}

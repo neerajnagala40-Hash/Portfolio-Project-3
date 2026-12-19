@@ -77,7 +77,7 @@ export function RecipePicker({ slotLabel, onPick, onClose }) {
       </header>
       <Field style={{ marginTop: '0.75rem' }}>
         <label htmlFor="picker-filter">Filter</label>
-        <input id="picker-filter" type="search" value={filter} onChange={function onType(e) { setFilter(e.target.value); }} autoComplete="off" />
+        <input id="picker-filter" type="search" autoFocus value={filter} onChange={function onType(e) { setFilter(e.target.value); }} autoComplete="off" />
       </Field>
       {total === 0 ? (
         <p>

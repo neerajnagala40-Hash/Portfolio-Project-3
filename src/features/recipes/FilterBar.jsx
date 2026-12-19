@@ -130,7 +130,7 @@ export function FilterBar({ query }) {
           </datalist>
         </Field>
       </Bar>
-      <Chips aria-label="Active filters">
+      <Chips role="group" aria-label="Active filters">
         {active.map(function renderChip(chip) {
           return (
             <Chip

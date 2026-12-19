@@ -79,6 +79,12 @@ const ThemeButton = styled.button`
   @media (min-width: ${layout.breakpoints.desktop}) { order: 3; }
 `;
 
+// Why min-height 100vh: while a lazy page loads (and before data arrives) the footer
+// stays below the first screen, so nothing visible shifts (Lighthouse CLS).
+const Content = styled.div`
+  min-height: 100vh;
+`;
+
 const Footer = styled.footer`
   border-top: 1px solid ${t('divider')};
   color: ${t('textMuted')};
@@ -129,11 +135,13 @@ export function RootLayout() {
       </Header>
       <SyncBanner />
       {/* Why Suspense here: each page is a lazy chunk; only the content area waits. */}
-      <Suspense fallback={<PageLoader />}>
-        <Outlet />
-      </Suspense>
+      <Content>
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </Content>
       <Footer>
-        <p>Recipes from TheMealDB · Your plans sync with Firebase · Built with React 19</p>
+        <p>Recipes from TheMealDB · Favourites and plans sync live across your tabs · Built with React 19</p>
       </Footer>
     </>
   );

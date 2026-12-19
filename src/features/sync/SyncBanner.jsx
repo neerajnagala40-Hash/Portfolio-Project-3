@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 import { selectSync, writeErrorDismissed } from './syncSlice.js';
 import { layout } from '../../theme/tokens.js';
+import { isFirebaseConfigured } from '../../services/firebaseConfig.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
 
@@ -63,7 +64,8 @@ export function SyncBanner() {
     action = <button type="button" onClick={function dismiss() { dispatch(writeErrorDismissed()); }}>Dismiss</button>;
   } else if (!online) {
     message = 'You are offline. Recipes may not load; your planner changes will sync when you reconnect.';
-  } else if (mode === 'local') {
+  } else if (mode === 'local' || (mode === 'starting' && !isFirebaseConfigured)) {
+    // Shown from the first render (not after start-up) so it doesn't push the page down.
     message = 'Cloud sync is not set up, so your favourites and plans are saved in this browser only.';
   }
 

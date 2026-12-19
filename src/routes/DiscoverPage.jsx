@@ -147,6 +147,7 @@ export function DiscoverPage() {
         </SearchField>
       </form>
       <FilterBar query={query} />
+      <h2 className="visually-hidden">Results</h2>
       <ResultsInfo aria-live="polite">
         {status === 'succeeded' && results.length > 0
           ? `Showing ${visible.length} of ${results.length} recipe${results.length === 1 ? '' : 's'}`

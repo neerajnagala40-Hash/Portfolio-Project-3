@@ -15,6 +15,7 @@ import { useFavourites } from '../features/favourites/useFavourites.js';
 import { AddToPlan } from '../features/planner/AddToPlan.jsx';
 import { DeleteCustomRecipe } from '../features/custom/DeleteCustomRecipe.jsx';
 import { isCustomId } from '../lib/recipeShape.js';
+import { thumbSrcSet } from '../lib/images.js';
 
 function t(name) { return function readToken(p) { return p.theme[name]; }; }
 
@@ -26,6 +27,7 @@ const Layout = styled.div`
 
 const Hero = styled.img`
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 0.5rem;
@@ -74,7 +76,15 @@ function RecipeBody({ recipe }) {
       {meta ? <Meta>{meta}</Meta> : null}
       <Layout>
         <div>
-          {recipe.thumb ? <Hero src={recipe.thumb} alt={`Photo of ${recipe.name}`} width="700" height="700" /> : null}
+          {recipe.thumb ? <Hero
+              src={recipe.thumb}
+              srcSet={thumbSrcSet(recipe)}
+              sizes="(min-width: 64rem) 28rem, 100vw"
+              alt={`Photo of ${recipe.name}`}
+              width="700"
+              height="700"
+              fetchPriority="high" /* the largest image on the page: load it first (LCP) */
+            /> : null}
           <Actions>
             <FavouriteButton recipe={recipe} isFavourite={idSet.has(recipe.id)} onToggle={toggleFavourite} />
             {recipe.youtube ? (
