@@ -1,6 +1,6 @@
 # MealMap: Progress
 
-**Current status:** Phase 0 (planning) ✅ done. **Next up: Phase 1 (Vite + React setup, router, layout, theme).** Nothing is coded yet; there is no git repo yet (created in Phase 1). Nothing is pushed until the owner's final review.
+**Current status:** Phases 1–8 ✅ built, tested and committed locally (2026-12-19). **Waiting for the owner:** (1) create the Firebase project and fill in `.env.local` (steps in the session log below), (2) review and test in the browser with `TESTING.md`, (3) OK to create the public repo, push, deploy on Render and create `v1-live`. Nothing is pushed yet.
 
 ---
 
@@ -40,6 +40,9 @@
 | Weeks | Monday–Sunday weeks keyed by the Monday's date; previous/next | Claude (delegated), 2026-12-19 |
 | Repo | `Portfolio-Project-3`, public, `main` + `v1-live` | Claude (delegated), 2026-12-19 |
 | Course coverage | Reverse check of the course PDF found 8 unused-but-fitting skills; all 8 added (PROJECT_SPEC B19–B26): useReducer, classnames, useContext hook, custom error class, regex parser, full node:test, dev/prod environments, prop drilling write-up | Owner, 2026-12-19 |
+| Cloud adapter | Firestore and a localStorage fallback behind one interface (`services/cloud.js`); Firebase SDK loaded by dynamic import | Claude (delegated), 2026-12-19 |
+| `startTransition` | Imported from React to run `useOptimistic` updates outside a form (React 19 Actions); a function, not a new library | Claude (delegated), 2026-12-19 |
+| Lighthouse | Run with `npx lighthouse` (temporary, not a project dependency), as in Project 2 | Claude, 2026-12-19 |
 | No stops | Build Phases 1–8 without stopping; Firebase code is written against env variables and the app runs without them (cloud features show a "not connected" banner), so the Firebase project is created at the final review | Owner + Claude, 2026-12-19 |
 
 ---
@@ -51,6 +54,21 @@
 
 ---
 
+## Phase results (2026-12-19)
+- **Phase 1:** Vite 8 + React 19, `createBrowserRouter` with lazy pages, layout, ThemeContext + `useTheme`, styled-components tokens; contrast test (46 pairs). Challenge: `node --test tests/` needs a glob.
+- **Phase 2:** `makeStore` factory, logger middleware (dev only), recipes slice (`searchRecipes` with Set intersection, cached `fetchRecipeById`, filter options), `RecipeApiError`. Challenge: TheMealDB's cuisine filter wants the country ("India"), so options are `{ label, value }`.
+- **Phase 3:** Discover (debounce, abort + requestId, chips, lazy ingredient list, paging, skeletons) and recipe detail. Challenge: StrictMode + abort + `condition` left the page loading for ever.
+- **Phase 4:** cloud adapter (Firestore with anonymous auth, localStorage fallback), favourites/planner/custom/sync slices, `useCloudSync`, `SyncBanner`, `firestore.rules`, Favourites page. Two-tab sync verified (local mode).
+- **Phase 5:** quantity parser (regex), shopping merge (Map), planner with `useOptimistic` + `<dialog>` picker, shopping page, custom recipe form (`useActionState`, `useFormStatus`, `useReducer`), two-step delete. Challenge: dialog cleanup closed the picker at once.
+- **Phase 6:** Profiler + dev render counter: Show 12 more renders only 12 cards; one card per favourite toggle; none on theme switch. Firebase chunk on demand.
+- **Phase 7:** shared security headers (`security-headers.js` → `vite preview` + `render.yaml`, test keeps them equal); sweep at 4 widths × 7 routes × 2 themes (no issues), keyboard walk, CSP (no violations); Lighthouse fixes (CLS 0.19 → 0, a11y 95 → 100, SEO 92 → 100). Challenge: stretched photos (`height: auto`). `TESTING.md`.
+- **Phase 8:** README (6 screenshots), MIT LICENSE, `render.yaml`, guide complete (48 questions, 5 challenges), fresh-clone rehearsal.
+
+## Owner steps still needed
+1. **Firebase (about 10 minutes):** console.firebase.google.com → Add project (Analytics not needed) → Build → **Authentication** → Get started → Sign-in method → **Anonymous** → Enable. Build → **Firestore Database** → Create database (production mode, a nearby region). **Rules** tab → paste `firestore.rules` → Publish. Project settings → Your apps → **Web** (`</>`) → register "MealMap" (no Hosting) → copy the six config values into `.env.local` (copy `.env.example`). Then Claude runs TESTING.md §12.
+2. **Review:** `npm run dev`, go through `TESTING.md`.
+3. **OK to push:** Claude creates the public repo `Portfolio-Project-3`, pushes `main`, deploys on Render (Blueprint from `render.yaml`; the owner logs in and adds the six `VITE_FIREBASE_…` values), adds the Render domain to Firebase → Authentication → Settings → Authorized domains, checks the live site, then creates `v1-live`.
+
 ## How to resume
 
 1. Open a terminal (or Cursor) in this folder:
@@ -58,7 +76,7 @@
    cd ~/Downloads/"Portfolio Projects"/"Portfolio Project 3"
    claude
    ```
-2. Say: **"Read PROGRESS.md and start Phase 1. Complete all phases as agreed."**
+2. Say: **"Read PROGRESS.md and continue from 'Owner steps still needed'."**
 
 ---
 
@@ -69,3 +87,8 @@
 - Checked the brief against the course PDF and the Interview Guide checklist; checked TheMealDB's API.
 - Proposed 9 phases (0–8) and listed how Project 3 differs from Projects 1–2.
 - Owner decided: anonymous auth (option (a)), the Project 2 push policy, full autonomy, and delegated the rest. Decisions written into PROJECT_SPEC Part B, CLAUDE.md and this file; INTERVIEW_GUIDE.md skeleton created with the planning decisions.
+
+### 2026-12-19: Phases 1–8 (build session)
+- Owner asked for a reverse course check; 8 unused-but-fitting course skills found and all added (PROJECT_SPEC B19–B26).
+- Built Phases 1–8 without stopping; each phase committed. The Chrome extension wasn't connected, so browser checks used scripted headless Chrome (DevTools Protocol, scratch scripts outside the repo).
+- 129 tests pass. Firebase code is written and builds, but is untested against a real project until the owner creates it.

@@ -37,7 +37,8 @@
 - Before deploying, rehearse Render's build from a **fresh clone** (only committed files exist there). Keep test screenshots out of the repo.
 - Serve a Content Security Policy and check the app under it before deploying.
 
-## Commands (once Phase 1 exists)
-- `npm run dev`: Vite dev server
-- `npm test`: runs all tests in `tests/` with `node --test`
-- `npm run build` / `npm run preview`: production build and a local preview of it
+## Commands
+- `npm run dev`: Vite dev server (http://localhost:5173)
+- `npm test`: runs all tests with `node --test "tests/**/*.test.js"` (a folder argument does not work)
+- `npm run build` / `npm run preview`: production build and a local preview of it, served with the same security headers as Render (`security-headers.js`; `render.yaml` must stay in step, a test checks this)
+- Without `.env.local`, the app saves to localStorage and shows a banner; with it, Firestore + anonymous auth
