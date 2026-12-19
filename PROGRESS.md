@@ -1,6 +1,6 @@
 # MealMap: Progress
 
-**Current status:** Phases 1–8 ✅ built, tested and committed locally (2026-12-19). **Waiting for the owner:** (1) create the Firebase project and fill in `.env.local` (steps in the session log below), (2) review and test in the browser with `TESTING.md`, (3) OK to create the public repo, push, deploy on Render and create `v1-live`. Nothing is pushed yet.
+**Current status:** Phases 1–8 ✅ built, tested and committed locally (2026-12-19). **Firebase connected and tested ✅** (owner's project, 2026-12-19). **Waiting for the owner:** (2) review and test in the browser with `TESTING.md`, (3) OK to create the public repo, push, deploy on Render and create `v1-live`. Nothing is pushed yet.
 
 ---
 
@@ -92,3 +92,5 @@
 - Owner asked for a reverse course check; 8 unused-but-fitting course skills found and all added (PROJECT_SPEC B19–B26).
 - Built Phases 1–8 without stopping; each phase committed. The Chrome extension wasn't connected, so browser checks used scripted headless Chrome (DevTools Protocol, scratch scripts outside the repo).
 - 129 tests pass. Firebase code is written and builds, but is untested against a real project until the owner creates it.
+- Owner created the Firebase project (Spark plan; anonymous auth, Firestore, rules published, web app registered) with step-by-step help; the console now groups products as Security / Databases & Storage instead of Build. `.env.local` was pasted in JavaScript form (quotes, commas, spaces) and cleaned to `NAME=value`.
+- Firebase checks passed (TESTING.md §12 results): live two-tab sync, optimistic planner, ticks, custom recipe save/delete, per-browser isolation, rules return 403 for every forbidden read/write.
